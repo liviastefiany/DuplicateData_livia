@@ -1,0 +1,8 @@
+"0","#| label: exercise-data"
+"0","orders <- data.frame("
+"0","  id    = c(101, 102, 102, 103, 104, 105),"
+"0","  name  = c(""Anna Smith"", ""Budi Santoso"", ""Budi Santoso"","
+"0","            ""Jon Smith"", ""John Smith"", ""Anna Smith""),"
+"0","  email = c(""anna.smith@mail.com"", ""budi@mail.com"", ""budi@mail.com"","
+"0","            ""j.smith@mail.com"", ""J.Smith@mail.com "", ""anna.s@mail.com"")"
+"0",")"

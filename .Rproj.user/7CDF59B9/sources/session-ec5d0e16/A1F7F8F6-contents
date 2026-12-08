@@ -1,0 +1,168 @@
+---
+title: "Handling Duplicates in Data: Challenges and Solutions"
+shorttitle: "Handling Duplicates in Data"
+author:
+  - name: "Livia Stefiany (Matr. Nr. 401554781)"
+    corresponding: true
+    email: "stefiany.livia@stud.hs-fresenius.de"
+    affiliations:
+      - name: "Fresenius University of Applied Sciences"
+
+course: "Data Analysis for Decision-Making"
+professor: "Prof. Dr. Stephan Huber"
+duedate: "December 9, 2026"
+
+abstract: |
+  Duplicate data is a common challenge in data management and can negatively affect data quality and the reliability of analytical results. This handout examines the main challenges associated with identifying and handling duplicate records, including inconsistent information, false matches, and the risk of removing valid records. It discusses several approaches to duplicate detection and data cleaning, such as exact matching, key-based matching, fuzzy matching, and record verification. Furthermore, practical examples using R demonstrate how duplicate records can be identified and handled. The aim is to highlight the importance of appropriate duplicate management in supporting reliable data analysis and informed business decisions.
+
+bibliography: references.bib
+reference-location: document
+
+execute:
+  echo: true
+  warning: false
+
+format:
+  apaquarto-html:
+    embed-resources: true
+  apaquarto-pdf:
+    documentmode: stu
+    a4paper: true
+---
+
+# Introduction
+
+Data plays an important role in business analytics and decision-making, but poor data quality undermines the reliability of results. One common problem is duplicate records, which occur when the same real-world entity is represented more than once in a dataset [@elmagarmid2007]. Duplicates arise from manual entry, system errors, inconsistent formats, or the integration of several sources. Handling them is challenging because similar-looking records may be different entities, and removing repeated values automatically may delete valid information. This handout presents the main challenges, techniques for identifying and resolving duplicates, R code, and an exercise.
+
+# Challenges in Handling Duplicate Data
+
+## Valid Repeats and False Matches
+
+A repeated value is not always a duplicate. One customer ID may appear in several rows of a transaction table because the customer made several purchases, for example €50 on 25 January and €80 on 3 February; deleting one row would understate spending. Conversely, a false match occurs when different entities are treated as one. Two customers named "Anna Smith" with different email addresses would be wrongly merged if duplicates were identified by name alone. Analysts must therefore understand each variable and evaluate potential matches before changing the data.
+
+## Inconsistent and Incomplete Data
+
+Records of the same entity may differ in spelling, format, or completeness, for example "John Smith" and "Jon Smith" or "Main Street" and "Main St.". Such differences make direct comparison difficult, and missing identifiers complicate matching further [@christen2012].
+
+## Impact on Business Decisions
+
+Duplicates inflate counts and raise costs. Consider a retailer with 10,000 customer records, of which 800 are duplicates (illustrative figures). It actually has 9,200 unique customers, so the database suggests a customer base about 9% larger, which may lead to overestimated growth and wasted marketing spending.
+
+# Solutions and Techniques for Handling Duplicates
+
+Duplicate handling is usually described as a multi-step process of preparing the data, comparing records, deciding whether they match, and reviewing uncertain cases [@christen2012; @elmagarmid2007]. Each technique below addresses one or more of the challenges above, as summarised in @tbl-techniques.
+
+| Technique | What it helps with |
+|:--------------------------|:-------------------------------------------|
+| Exact matching | Identifying identical records |
+| Key-based matching | Comparing records using identifiers |
+| Fuzzy matching | Identifying similar records |
+| Data standardisation | Reducing format inconsistencies |
+| Merging and manual verification | Resolving confirmed or uncertain matches |
+
+: What Each Technique Helps Identify or Resolve {#tbl-techniques}
+
+**Exact matching** identifies records with identical values across selected fields or entire rows. It is easy to implement, but duplicates often lack a common key and contain errors [@elmagarmid2007], so it misses differences in spelling and format.
+
+**Key-based matching** compares records using identifiers such as an email address. It works when identifiers are reliable, but they are often missing, incorrect, or shared by different entities [@christen2012; @elmagarmid2007], so no single attribute should be assumed to be unique.
+
+**Fuzzy matching** finds similar rather than identical records using measures such as edit distance [@christen2012; @elmagarmid2007]. In R, `adist()` computes the generalised Levenshtein distance, and the `stringdist` package offers further measures [@vanderloo2014]. Similarity does not prove identity, so thresholds and verification are needed.
+
+**Data standardisation** converts information into a consistent format, for example by unifying capitalisation and removing extra spaces. It belongs to the data preparation stage that precedes matching [@christen2012; @elmagarmid2007], but it does not show by itself that two records are the same entity.
+
+**Merging and manual verification** resolve confirmed duplicates by removing them, keeping the most complete or most recent record, or merging complementary information. Uncertain matches are commonly reviewed manually first [@christen2012], which protects valid records but takes time on large datasets.
+
+# Practical Implementation Using R
+
+RStudio is the program in which the following code can be written and run. It uses only built-in R functions. In the example dataset below, Clara appears twice with identical values (row 4), and a fifth record has the same email written with capital letters and an extra space.
+
+```{r}
+#| label: ex-duplicates
+customers <- data.frame(
+  id    = c(1, 2, 3, 3, 4),
+  name  = c("Anna", "Budi", "Clara", "Clara", "Clara S."),
+  email = c("anna@email.com", "budi@email.com", "clara@email.com",
+            "clara@email.com", "Clara@Email.com ")
+)
+
+duplicated(customers)          # exact duplicates: row 4
+customers$email <- tolower(trimws(customers$email))   # standardise
+duplicated(customers$email)    # email as key: rows 4 and 5
+```
+
+The function `duplicated()` marks rows that repeat an earlier row, `unique()` would remove exact duplicates, and `tolower()` with `trimws()` standardise the email before it is used as a key. For larger datasets, `janitor::get_dupes()` lists records that share values in selected variables, and `dplyr::distinct()` keeps one record per combination [@batra2024]. Analysts must evaluate such results before deciding how to handle them.
+
+# Conclusion
+
+Duplicate data can reduce the reliability of analysis and business decisions, but not every repeated value is an error. Analysts should understand the dataset, standardise information before comparing records, choose matching techniques that suit the data, and verify uncertain matches before merging or deleting them. No single method suits every situation. A reliable approach combines suitable detection techniques, careful evaluation, and clear handling rules so that valid information is preserved.
+
+# Exercise
+
+Work through the following steps in RStudio with the records of a small online shop. The same steps are discussed together in class.
+
+```{r}
+#| label: exercise-data
+orders <- data.frame(
+  id    = c(101, 102, 102, 103, 104, 105),
+  name  = c("Anna Smith", "Budi Santoso", "Budi Santoso",
+            "Jon Smith", "John Smith", "Anna Smith"),
+  email = c("anna.smith@mail.com", "budi@mail.com", "budi@mail.com",
+            "j.smith@mail.com", "J.Smith@mail.com ", "anna.s@mail.com")
+)
+```
+
+**Step 1: Find Exact Duplicates**
+
+```{r}
+#| label: ex-step1
+duplicated(orders)
+sum(duplicated(orders))
+```
+
+*Explanation:* The function `duplicated()` marks a row that repeats an earlier row, and `sum()` counts these rows. The output shows `TRUE` only for row 3, which repeats row 2, so there is one exact duplicate. Rows 4 and 5 look similar but are not identical, so they are not found yet.
+
+**Step 2: Standardise the Email and Match on It**
+
+```{r}
+#| label: ex-step2
+orders$email <- tolower(trimws(orders$email))
+duplicated(orders$email)
+```
+
+*Explanation:* The function `trimws()` removes the extra space and `tolower()` converts the text to lowercase, so "J.Smith@mail.com " becomes "j.smith@mail.com". The output now shows `TRUE` for rows 3 and 5. Row 5 has the same email as row 4, so "Jon Smith" and "John Smith" are a potential match. Row 6 ("Anna Smith") has a different email, so it is not identified as a duplicate by this email-based comparison. Additional information would be needed to determine whether both records belong to the same customer.
+
+**Step 3: Decide and Count**
+
+```{r}
+#| label: ex-step3
+adist("Jon Smith", "John Smith")                   # 1 = very similar
+orders_clean <- orders[!duplicated(orders$email), ]# rule: keep first record per email
+nrow(orders_clean)
+```
+
+*Explanation:* The function `adist()` returns the edit distance between two names. The output 1 means that only one character differs. The expression `orders[!duplicated(orders$email), ]` keeps only the rows that do not repeat an earlier email, which is the rule "keep the first record per email", and `nrow()` counts the remaining rows. The output 4 means that four records remain after applying the rule of keeping the first record for each standardised email address. This does not necessarily confirm four unique customers, because the result depends on the matching rule and requires further verification.
+
+# Affidavit
+
+I hereby affirm that this submitted paper was authored unaided and solely by me. Additionally, no other sources than those in the reference list were used. Parts of this paper, including tables and figures, that have been taken either verbatim or analogously from other works have in each case been properly cited with regard to their origin and authorship. This paper either in parts or in its entirety, be it in the same or similar form, has not been submitted to any other examination board and has not been published.
+
+I acknowledge that the university may use plagiarism detection software to check my thesis. I agree to cooperate with any investigation of suspected plagiarism and to provide any additional information or evidence requested by the university.
+
+
+## Checklist
+
+- [x] My handout contains 3-5 pages of text (the front page, the affidavit, and the reference list do not count).
+- [x] My submission contains the Quarto file of the handout.
+- [x] My submission contains the Quarto file of the presentation.
+- [x] My submission contains the HTML file of the handout.
+- [x] My submission contains the HTML file of the presentation.
+- [x] My submission contains the PDF file of the handout.
+- [x] My submission contains the PDF file of the presentation.
+- [x] The title page of my presentation and handout contain personal details (name, email, matriculation number).
+- [x] My handout contains a bibliography, created using BibTeX with an APA citation style.
+- [x] Either the handout or the presentation contains R code that verifies my expertise in coding.
+- [x] The Affidavit is filled out correctly.
+- [x] The PDF and HTML files of the presentation and the handout are published on GitHub Pages.
+- [x] I submitted a pull request to the repository https://github.com/hubchev/make_a_pull_request, where I added my GitHub username and the repository related to this submission.
+
+\[Livia Stefiany\], \[9.12.2026\], \[Cologne\]

@@ -1,0 +1,37 @@
+@book{christen2012,
+  author    = {Christen, P.},
+  title     = {Data matching: Concepts and techniques for record linkage, entity resolution, and duplicate detection},
+  publisher = {Springer},
+  year      = {2012},
+  doi       = {10.1007/978-3-642-31164-2}
+}
+
+@article{elmagarmid2007,
+  author  = {Elmagarmid, A. K. and Ipeirotis, P. G. and Verykios, V. S.},
+  title   = {Duplicate record detection: A survey},
+  journal = {IEEE Transactions on Knowledge and Data Engineering},
+  volume  = {19},
+  number  = {1},
+  pages   = {1--16},
+  year    = {2007},
+  doi     = {10.1109/TKDE.2007.250581}
+}
+
+@article{vanderloo2014,
+  author  = {van der Loo, M. P. J.},
+  title   = {The stringdist package for approximate string matching},
+  journal = {The R Journal},
+  volume  = {6},
+  number  = {1},
+  pages   = {111--122},
+  year    = {2014},
+  doi     = {10.32614/RJ-2014-011}
+}
+
+@book{batra2024,
+  author = {Batra, N. and Spina, A. and Blomquist, P. and Campbell, F. and Laurenson-Schafer, H. and Florence, I. and Fischer, N. and Ndiaye, A. and Coyer, L. and Polonsky, J. and Izawa, Y. and Bailey, C. and Molling, D. and Berry, I. and Buajitti, E. and Mousset, M. and Hollis, S. and Lin, W.},
+  editor = {Batra, N.},
+  title  = {The epidemiologist R handbook},
+  year   = {2024},
+  url    = {https://www.epirhandbook.com}
+}

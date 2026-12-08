@@ -1,0 +1,181 @@
+---
+title: "Handling Duplicates in Data: Challenges and Solutions"
+subtitle: "Data Analysis for Decision-Making, WS 2026"
+author:
+  - name: "Livia Stefiany (Matr. Nr. 401554781) · stefiany.livia@stud.hs-fresenius.de"
+    affiliation: "Fresenius University of Applied Sciences"
+date: "December 9, 2026"
+bibliography: references.bib
+execute:
+  echo: true
+  warning: false
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    embed-resources: true
+---
+
+## What is a duplicate?
+
+- The same real-world entity is recorded more than once [@elmagarmid2007]
+- Typical causes: manual entry, inconsistent formats, system errors, merging data sources
+- **Key message:** not every repeated value is a duplicate
+
+## Challenge 1a: valid repeats
+
+Same customer ID, different purchases: **not** duplicates
+
+| id  | date   | amount |
+|:----|:-------|-------:|
+| 101 | 25 Jan | €50    |
+| 101 | 3 Feb  | €80    |
+
+Deleting one row would understate the customer's spending.
+
+## Challenge 1b: false matches
+
+Same name, different people: matching on name only would merge them wrongly.
+
+| name       | email               |
+|:-----------|:--------------------|
+| Anna Smith | anna.smith@mail.com |
+| Anna Smith | anna.s@mail.com     |
+
+Evaluate potential matches before changing the data.
+
+## Challenge 2: inconsistent and incomplete data
+
+- Spelling: "John Smith" vs. "Jon Smith"
+- Abbreviations: "Main Street" vs. "Main St."
+- Formats: phone numbers written in different ways
+- Missing identifiers make matching harder [@christen2012]
+
+## Challenge 3: impact on business decisions
+
+| Records in database | Duplicates | Unique customers | Overstatement |
+|:-------------------:|:----------:|:----------------:|:-------------:|
+| 10,000 | 800 | 9,200 | about 9% |
+
+*Illustrative figures*
+
+- Growth looks better than it is
+- Marketing budget is wasted, e.g. the same offer is sent twice
+
+## What each technique helps identify or resolve
+
+Process: prepare data, compare records, decide, review uncertain cases [@christen2012; @elmagarmid2007]
+
+| Technique | What it helps with |
+|:--------------------------|:-------------------------------------------|
+| Exact matching | Identifying identical records |
+| Key-based matching | Comparing records using identifiers |
+| Fuzzy matching | Identifying similar records |
+| Data standardisation | Reducing format inconsistencies |
+| Merging and manual verification | Resolving confirmed or uncertain matches |
+
+## The techniques in a nutshell
+
+- **Exact matching:** identical rows. Misses spelling and format differences
+- **Key-based matching:** compare records using identifiers such as email addresses. However, identifiers may be missing, incorrect, or shared
+- **Fuzzy matching:** similar, not identical (edit distance). Similarity is not proof
+- **Standardisation:** consistent formats before matching
+- **Merging and manual verification:** remove confirmed duplicates, keep one record, or merge complementary information. Check uncertain matches manually
+
+## R demo 1: exact duplicates and standardisation {.smaller}
+
+```{r}
+customers <- data.frame(
+  id    = c(1, 2, 3, 3, 4),
+  name  = c("Anna", "Budi", "Clara", "Clara", "Clara S."),
+  email = c("anna@email.com", "budi@email.com", "clara@email.com",
+            "clara@email.com", "Clara@Email.com ")
+)
+
+duplicated(customers)                                # exact: row 4
+customers$email <- tolower(trimws(customers$email))  # standardise
+duplicated(customers$email)                          # repeated email values: rows 4 and 5
+```
+
+Row 4 is an exact duplicate of row 3. Row 5 is a **potential match**, not a confirmed duplicate: additional information must be checked before merging or deleting it.
+
+## R demo 2: fuzzy matching
+
+```{r}
+adist("Jon Smith", "John Smith")    # small distance: possible match
+adist("Jon Smith", "Anna Smith")    # large distance: unlikely match
+```
+
+- Edit (Levenshtein) distance: the minimum number of single-character changes [@vanderloo2014]
+- A small distance is a **candidate**, not a decision: verify before merging
+- Additional R tools: `stringdist` for string comparison, `janitor::get_dupes()` for inspecting duplicates, and `dplyr::distinct()` for retaining unique records [@vanderloo2014; @batra2024]
+
+## Best practices
+
+- Understand what each variable means
+- Standardise first, then choose the matching technique
+- Verify uncertain matches
+- Define which record is kept
+- Prevent future duplicates (data entry, validation)
+
+## Exercise: the data {.smaller}
+
+We work through this small example together (about 5 minutes). First, create the data:
+
+```{r}
+#| label: exercise-data
+orders <- data.frame(
+  id    = c(101, 102, 102, 103, 104, 105),
+  name  = c("Anna Smith", "Budi Santoso", "Budi Santoso",
+            "Jon Smith", "John Smith", "Anna Smith"),
+  email = c("anna.smith@mail.com", "budi@mail.com", "budi@mail.com",
+            "j.smith@mail.com", "J.Smith@mail.com ", "anna.s@mail.com")
+)
+```
+
+## Exercise step 1: exact duplicates
+
+```{r}
+duplicated(orders)
+sum(duplicated(orders))
+```
+
+- `duplicated()` marks a row that repeats an earlier row
+- Row 3 repeats row 2: **1 exact duplicate**
+- Rows 4 and 5 look similar but are not identical, so they are not found yet
+
+## Exercise step 2: standardise, then match on email {.smaller}
+
+```{r}
+orders$email <- tolower(trimws(orders$email))
+duplicated(orders$email)
+```
+
+- `trimws()` removes the extra space and `tolower()` removes capital letters
+- Row 5 now matches the email of row 4: Jon Smith and John Smith are a **potential match**
+- Row 6 is not flagged as a duplicate by email matching, but this does not prove that it belongs to a different customer.
+
+## Exercise step 3: decide and count {.smaller}
+
+```{r}
+adist("Jon Smith", "John Smith")                      # 1 = very similar
+orders_clean <- orders[!duplicated(orders$email), ]   # rule: keep first record per email
+nrow(orders_clean)
+```
+
+- Distance 1 and the same email support the match; in practice we would still check further information, e.g. the address
+- Rule used: keep the first record for each email
+- Result: 4 records remain after applying the keep-first-per-email rule.
+
+This result depends on the selected matching rule and does not confirm the true number of unique customers.
+
+## Key takeaways
+
+- Investigate before deleting
+- No single method fits every situation
+- R finds **possible** duplicates, people decide what to do
+
+## References {.smaller}
+
+::: {#refs}
+:::

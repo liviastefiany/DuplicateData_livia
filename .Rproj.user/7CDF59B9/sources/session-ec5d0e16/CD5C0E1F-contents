@@ -1,0 +1,108 @@
+
+---
+title: "Handling Duplicates in Data"
+format:
+  html:
+    page-layout: full
+    toc: false
+    embed-resources: true
+---
+
+<style>
+body {
+  background: #f7f6f2;
+}
+
+.main-container {
+  max-width: 850px;
+}
+
+.project-header {
+  background: #20364a;
+  color: white;
+  padding: 38px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+.project-header h1 {
+  color: white;
+  font-size: 2.2rem;
+}
+
+.project-header p {
+  color: #e1e7ec;
+}
+
+.material {
+  background: white;
+  padding: 22px;
+  border: 1px solid #e5e1d9;
+  border-radius: 9px;
+  margin-bottom: 15px;
+}
+
+.material h3 {
+  color: #20364a;
+  margin-top: 0;
+}
+
+.material a {
+  color: #315d78;
+  font-weight: 600;
+  margin-right: 18px;
+}
+
+.footer {
+  text-align: center;
+  color: #777;
+  font-size: 0.85rem;
+  margin-top: 35px;
+}
+</style>
+
+<div class="project-header">
+
+<p>DATA ANALYSIS FOR DECISION-MAKING · WS 2026</p>
+
+# Handling Duplicates in Data
+
+<p>Challenges and Solutions</p>
+
+**Livia Stefiany**
+
+Fresenius University of Applied Sciences
+
+</div>
+
+## Learning Materials
+
+<div class="material">
+
+### 01. Presentation
+
+Slides, examples, and practical demonstrations.
+
+[View HTML](presentation.html)
+
+[View PDF](presentation.pdf)
+
+</div>
+
+<div class="material">
+
+### 02. Handout
+
+Additional explanations, R code, and exercises.
+
+[View HTML](handout.html)
+
+[View PDF](handout.pdf)
+
+</div>
+
+<div class="footer">
+
+Academic Project · Winter Semester 2026
+
+</div>
