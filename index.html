@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Handling Duplicates in Data | Livia Stefiany</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f3f5f8;
+            color: #263445;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #172b4d;
+            color: white;
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        header .label {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+            color: #b8c8df;
+            margin-bottom: 18px;
+        }
+
+        header h1 {
+            font-size: 34px;
+            max-width: 850px;
+            margin: 0 auto 15px;
+            line-height: 1.25;
+        }
+
+        header p {
+            color: #d3deec;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .intro h2 {
+            font-size: 25px;
+            margin-bottom: 12px;
+            color: #172b4d;
+        }
+
+        .intro p {
+            color: #667085;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .section-title {
+            font-size: 21px;
+            color: #172b4d;
+            margin-bottom: 18px;
+        }
+
+        .resources {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e1e6ed;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .card .icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-size: 19px;
+            margin-bottom: 8px;
+            color: #172b4d;
+        }
+
+        .card p {
+            color: #667085;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .links a {
+            text-decoration: none;
+            padding: 9px 15px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            background: #172b4d;
+            color: white;
+            transition: 0.2s;
+        }
+
+        .links a:hover {
+            background: #345785;
+        }
+
+        .links a.secondary {
+            background: #e9eef5;
+            color: #172b4d;
+        }
+
+        .links a.secondary:hover {
+            background: #d8e2ef;
+        }
+
+        .author {
+            background: white;
+            border: 1px solid #e1e6ed;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 40px;
+        }
+
+        .author h3 {
+            color: #172b4d;
+            margin-bottom: 12px;
+        }
+
+        .author p {
+            color: #667085;
+            font-size: 14px;
+            margin: 4px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #8792a2;
+            font-size: 13px;
+            border-top: 1px solid #e1e6ed;
+        }
+
+        @media (max-width: 650px) {
+            header h1 {
+                font-size: 27px;
+            }
+
+            .resources {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="label"></div>
+
+        <h1>
+            Handling Duplicates in Data:
+            Challenges and Solutions
+        </h1>
+
+        <p>Data Analysis for Decision-Making</p>
+        <p>December 9, 2026</p>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <h2>Project Overview</h2>
+
+            <p>
+                This project explores the challenges associated with
+                duplicate data and examines practical techniques for
+                identifying, evaluating, and handling duplicate records.
+                It also demonstrates how R can support data cleaning
+                and improve data quality for reliable analysis
+                and business decision-making.
+            </p>
+        </section>
+
+        <h2 class="section-title">Project Materials</h2>
+
+        <section class="resources">
+
+            <!-- HANDOUT -->
+            <div class="card">
+                <div class="icon">📄</div>
+
+                <h3>Handout</h3>
+
+                <p>
+                    A written academic overview of duplicate data,
+                    its challenges, detection techniques, solutions,
+                    and practical implementation using R.
+                </p>
+
+                <div class="links">
+                    <a href="handout.pdf" target="_blank">
+                        View PDF
+                    </a>
+
+                    <a href="handout.html" target="_blank"
+                       class="secondary">
+                        View HTML
+                    </a>
+                </div>
+            </div>
+
+            <!-- PRESENTATION -->
+            <div class="card">
+                <div class="icon">📊</div>
+
+                <h3>Presentation Slides</h3>
+
+                <p>
+                    Presentation slides covering the main concepts,
+                    challenges, solutions, and practical demonstration
+                    of duplicate data handling.
+                </p>
+
+                <div class="links">
+                    <a href="presentationpdf.pdf" target="_blank">
+                        View PDF
+                    </a>
+
+                    <a href="presentation.html" target="_blank"
+                       class="secondary">
+                        View HTML
+                    </a>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- AUTHOR INFORMATION -->
+        <section class="author">
+            <h3>About the Author</h3>
+
+            <p><strong>Name:</strong> Livia Stefiany</p>
+
+            <p><strong>Matriculation Number:</strong> 401554781</p>
+
+            <p><strong>Email:</strong>
+                stefiany.livia@stud.hs-fresenius.de
+            </p>
+
+            <p>
+                <strong>Institution:</strong>
+                Fresenius University of Applied Sciences
+            </p>
+
+            <p>
+                <strong>Course:</strong>
+                Data Analysis for Decision-Making, WS 2026
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 Livia Stefiany · Academic Project · WS 2026
+    </footer>
+
+</body>
+</html>
